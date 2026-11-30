@@ -8,3 +8,4 @@ pack.json
 *.pem
 fixtures/input/
 evidence/raw/
+.tmp/
