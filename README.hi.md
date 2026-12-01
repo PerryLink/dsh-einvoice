@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-hero-en-dark.webp">
-  <img src="docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="dsh-einvoice बैनर: बाईं ओर शीर्षक और मूल्य वाक्य; दाईं ओर स्थानीय प्रवाह — OFD मूल invoice-a-copy.ofd (1 270 B) और उसका SHA-256, parsed रिकॉर्ड के आठ फ़ील्ड पूर्णांक सेंट में (राशि 1000.00 / कर 60.00 / कुल 1060.00, 106000 सेंट), field_evidence और received → parsed → verified / quarantined जीवनचक्र; मान quickstart के सिंथेटिक नमूने से">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="dsh-einvoice बैनर: बाईं ओर शीर्षक और मूल्य वाक्य; दाईं ओर स्थानीय प्रवाह — OFD मूल invoice-a-copy.ofd (1 270 B) और उसका SHA-256, parsed रिकॉर्ड के आठ फ़ील्ड पूर्णांक सेंट में (राशि 1000.00 / कर 60.00 / कुल 1060.00, 106000 सेंट), field_evidence और received → parsed → verified / quarantined जीवनचक्र; मान quickstart के सिंथेटिक नमूने से">
 </picture>
 
 # dsh-einvoice
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-einvoice
 - **किसके लिए नहीं**: कर कार्यालय सत्यापन या इनपुट-VAT कटौती (यह पैकेज **ऑफ़लाइन** है और किसी कर API को नहीं बुलाता); स्कैन या फ़ोटो खींची गई इनवॉइस (OCR नहीं); PDF इनवॉइस।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice संरचना: दो इनपुट चैनल (OFD कंटेनर और स्वतंत्र XML) invoice_ingest में जाते हैं (realpath अनुमति-सूची, आकार सीमा, SHA-256, मूल 0600, बाइट-इडेम्पोटेंट), फिर invoice_parse (ofd-zip-xml@1) आठ फ़ील्ड और फ़ील्ड प्रमाण सामान्य करता है; उसके बाद प्रवाह दो पटरियों में बंटता है — R0 केवल-पढ़ने की पटरी (query / dedup / check / tax_id_check / code_check) और R1 स्थानीय-लेखन पटरी (review_queue / record_receipt / redlink / archive / restore); जीवनचक्र received → parsed → verified / quarantined; डेटा fin_invoice और storages/dsh-einvoice में, कोई नेटवर्क नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice संरचना: दो इनपुट चैनल (OFD कंटेनर और स्वतंत्र XML) invoice_ingest में जाते हैं (realpath अनुमति-सूची, आकार सीमा, SHA-256, मूल 0600, बाइट-इडेम्पोटेंट), फिर invoice_parse (ofd-zip-xml@1) आठ फ़ील्ड और फ़ील्ड प्रमाण सामान्य करता है; उसके बाद प्रवाह दो पटरियों में बंटता है — R0 केवल-पढ़ने की पटरी (query / dedup / check / tax_id_check / code_check) और R1 स्थानीय-लेखन पटरी (review_queue / record_receipt / redlink / archive / restore); जीवनचक्र received → parsed → verified / quarantined; डेटा fin_invoice और storages/dsh-einvoice में, कोई नेटवर्क नहीं">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -156,11 +156,11 @@ dsh plugin --profile <profile> add dsh-einvoice
 node samples/quickstart/run.mjs
 ```
 
-![dsh-einvoice quickstart रन का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-einvoice quickstart रन का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/quickstart.png)
 
 *सिंथेटिक नमूने → गोल्ड फ़ाइल `samples/quickstart/expected/result.json`; कमांड और आउटपुट हैश `screenshots.json` में दर्ज हैं (2026-11-02 का वास्तविक रन)।*
 
-![dsh-einvoice quickstart रन का वास्तविक आउटपुट](docs/assets/dsh-einvoice-demo.gif)
+![dsh-einvoice quickstart रन का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

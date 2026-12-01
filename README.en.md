@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-hero-en-dark.webp">
-  <img src="docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="dsh-einvoice banner: title and value lines on the left; on the right the local pipeline — the OFD original invoice-a-copy.ofd (1 270 B) with its SHA-256, the parsed record's eight fields in integer cents (amount 1000.00 / tax 60.00 / total 1060.00, 106000 cents), field_evidence, and the received → parsed → verified / quarantined lifecycle; values come from the quickstart synthetic sample">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="dsh-einvoice banner: title and value lines on the left; on the right the local pipeline — the OFD original invoice-a-copy.ofd (1 270 B) with its SHA-256, the parsed record's eight fields in integer cents (amount 1000.00 / tax 60.00 / total 1060.00, 106000 cents), field_evidence, and the received → parsed → verified / quarantined lifecycle; values come from the quickstart synthetic sample">
 </picture>
 
 # dsh-einvoice
@@ -43,8 +43,8 @@ Read one local `.ofd` / `.xml` e-invoice, compute its SHA-256, keep the original
 - **Not a fit**: tax-bureau verification or input-VAT deduction (this package is **offline** and calls no tax-bureau API); scanned or photographed invoices (no OCR); PDF invoices.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice structure: two input channels (OFD container and standalone XML) feed invoice_ingest (realpath allowlist, size gate, SHA-256, original 0600, byte-idempotent), then invoice_parse (ofd-zip-xml@1) normalizes eight fields and field evidence; the flow then splits into an R0 read-only rail (query / dedup / check / tax_id_check / code_check) and an R1 local-write rail (review_queue / record_receipt / redlink / archive / restore); lifecycle received → parsed → verified / quarantined; data lives in fin_invoice and storages/dsh-einvoice, no network">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice structure: two input channels (OFD container and standalone XML) feed invoice_ingest (realpath allowlist, size gate, SHA-256, original 0600, byte-idempotent), then invoice_parse (ofd-zip-xml@1) normalizes eight fields and field evidence; the flow then splits into an R0 read-only rail (query / dedup / check / tax_id_check / code_check) and an R1 local-write rail (review_queue / record_receipt / redlink / archive / restore); lifecycle received → parsed → verified / quarantined; data lives in fin_invoice and storages/dsh-einvoice, no network">
 </picture>
 
 ## Three-step setup
@@ -156,11 +156,11 @@ Or run it yourself (a real run — the screenshot comes from this command):
 node samples/quickstart/run.mjs
 ```
 
-![Real dsh-einvoice quickstart run output](docs/assets/quickstart.png)
+![Real dsh-einvoice quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/quickstart.png)
 
 *Synthetic samples → gold file `samples/quickstart/expected/result.json`; the command and output hashes are recorded in `screenshots.json` (real run on 2026-11-02).*
 
-![Real dsh-einvoice quickstart run output](docs/assets/dsh-einvoice-demo.gif)
+![Real dsh-einvoice quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

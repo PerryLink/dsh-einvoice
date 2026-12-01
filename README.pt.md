@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-hero-en-dark.webp">
-  <img src="docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="Banner do dsh-einvoice: título e frases de valor à esquerda; à direita o fluxo local: o OFD original invoice-a-copy.ofd (1 270 B) com seu SHA-256, o registro parsed com os oito campos em centavos inteiros (valor 1000.00 / imposto 60.00 / total 1060.00, 106000 centavos), field_evidence e o ciclo received → parsed → verified / quarantined; valores da amostra sintética do quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="Banner do dsh-einvoice: título e frases de valor à esquerda; à direita o fluxo local: o OFD original invoice-a-copy.ofd (1 270 B) com seu SHA-256, o registro parsed com os oito campos em centavos inteiros (valor 1000.00 / imposto 60.00 / total 1060.00, 106000 centavos), field_evidence e o ciclo received → parsed → verified / quarantined; valores da amostra sintética do quickstart">
 </picture>
 
 # dsh-einvoice
@@ -43,8 +43,8 @@ Leia uma nota fiscal eletrônica local `.ofd` / `.xml`, calcule o SHA-256, guard
 - **Não indicado para**: verificação na autoridade fiscal ou dedução de IVA (este pacote é **offline** e não chama nenhuma API fiscal); notas escaneadas ou fotografadas (sem OCR); notas em PDF.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-einvoice: dois canais de entrada (contêiner OFD e XML independente) alimentam invoice_ingest (lista de permissões realpath, limite de tamanho, SHA-256, original 0600, idempotente por bytes), depois invoice_parse (ofd-zip-xml@1) normaliza oito campos e evidência de campos; em seguida o fluxo se divide em uma faixa R0 somente leitura (query / dedup / check / tax_id_check / code_check) e uma faixa R1 de escrita local (review_queue / record_receipt / redlink / archive / restore); ciclo received → parsed → verified / quarantined; dados em fin_invoice e storages/dsh-einvoice, sem rede">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-einvoice: dois canais de entrada (contêiner OFD e XML independente) alimentam invoice_ingest (lista de permissões realpath, limite de tamanho, SHA-256, original 0600, idempotente por bytes), depois invoice_parse (ofd-zip-xml@1) normaliza oito campos e evidência de campos; em seguida o fluxo se divide em uma faixa R0 somente leitura (query / dedup / check / tax_id_check / code_check) e uma faixa R1 de escrita local (review_queue / record_receipt / redlink / archive / restore); ciclo received → parsed → verified / quarantined; dados em fin_invoice e storages/dsh-einvoice, sem rede">
 </picture>
 
 ## Instalação em três passos
@@ -156,11 +156,11 @@ Ou rode você mesmo (execução real — a captura vem deste comando):
 node samples/quickstart/run.mjs
 ```
 
-![Saída real da execução do quickstart do dsh-einvoice](docs/assets/quickstart.png)
+![Saída real da execução do quickstart do dsh-einvoice](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/quickstart.png)
 
 *Amostras sintéticas → arquivo gabarito `samples/quickstart/expected/result.json`; o comando e os hashes de saída estão em `screenshots.json` (execução real em 2026-11-02).*
 
-![Saída real da execução do quickstart do dsh-einvoice](docs/assets/dsh-einvoice-demo.gif)
+![Saída real da execução do quickstart do dsh-einvoice](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

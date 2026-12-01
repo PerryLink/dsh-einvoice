@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-einvoice-hero-zh-light.webp" width="100%" alt="dsh-einvoice 横幅：左侧标题与价值句；右侧是本机流水——OFD 原件 invoice-a-copy.ofd（1 270 B）与 SHA-256、parsed 记录的八字段与整数分（金额 1000.00 / 税额 60.00 / 价税合计 1060.00、106000 分）、field_evidence 与 received → parsed → verified / quarantined 生命周期；数据取自 quickstart 合成样例">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-zh-light.webp" width="100%" alt="dsh-einvoice 横幅：左侧标题与价值句；右侧是本机流水——OFD 原件 invoice-a-copy.ofd（1 270 B）与 SHA-256、parsed 记录的八字段与整数分（金额 1000.00 / 税额 60.00 / 价税合计 1060.00、106000 分）、field_evidence 与 received → parsed → verified / quarantined 生命周期；数据取自 quickstart 合成样例">
 </picture>
 
 # dsh-einvoice
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-einvoice
 - **不适合**：需要税局验真、抵扣勾选的场景（本包**不联网**、不调税局接口）；扫描件 / 图片发票（不做 OCR）；PDF 发票。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-einvoice-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice 结构：两条输入通道（OFD 容器与独立 XML）汇入 invoice_ingest（realpath 白名单、大小闸门、SHA-256、原件 0600、同字节幂等），再由 invoice_parse（ofd-zip-xml@1）归一为八字段与字段证据；之后分两轨——R0 只读轨（query / dedup / check / tax_id_check / code_check）与 R1 本地写轨（review_queue / record_receipt / redlink / archive / restore）；生命周期 received → parsed → verified / quarantined；数据落在 fin_invoice 与 storages/dsh-einvoice，不联网">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-flow-v5-light.svg" width="100%" alt="dsh-einvoice 结构：两条输入通道（OFD 容器与独立 XML）汇入 invoice_ingest（realpath 白名单、大小闸门、SHA-256、原件 0600、同字节幂等），再由 invoice_parse（ofd-zip-xml@1）归一为八字段与字段证据；之后分两轨——R0 只读轨（query / dedup / check / tax_id_check / code_check）与 R1 本地写轨（review_queue / record_receipt / redlink / archive / restore）；生命周期 received → parsed → verified / quarantined；数据落在 fin_invoice 与 storages/dsh-einvoice，不联网">
 </picture>
 
 ## 三步上手
@@ -156,11 +156,11 @@ dsh plugin --profile <profile> add dsh-einvoice
 node samples/quickstart/run.mjs
 ```
 
-![dsh-einvoice quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-einvoice quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/quickstart.png)
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与输出哈希见 `screenshots.json`（2026-11-02 真实运行）。*
 
-![dsh-einvoice quickstart 真实运行输出](docs/assets/dsh-einvoice-demo.gif)
+![dsh-einvoice quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
