@@ -11,7 +11,7 @@
 
 Um plugin de nota fiscal eletrônica chinesa (OFD/XML) em nível de arquivo para o DeepSeek Harness: ingestão, análise, deduplicação, recibos, vínculo vermelho/azul, arquivamento e verificação, tudo na sua máquina; sem chamada à autoridade fiscal nem ao modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
