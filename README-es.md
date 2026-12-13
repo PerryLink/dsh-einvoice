@@ -150,7 +150,7 @@ Pega esta línea (traducida del prompt de demostración incluido en `package.jso
 Presenté la misma factura electrónica bajo dos entidades (invoice-a.xml y invoice-a-copy.ofd). Ingiere y analiza ambas, deduplica y dime el número de factura y el total.
 ```
 
-O ejecútalo tú mismo (ejecución real — la captura viene de este comando):
+O ejecútalo tú mismo (mockup ilustrativo (salida real renderizada) — la captura viene de este comando):
 
 ```sh
 node samples/quickstart/run.mjs
@@ -158,11 +158,11 @@ node samples/quickstart/run.mjs
 
 ![Salida real de la ejecución del quickstart de dsh-einvoice](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/quickstart.png)
 
-*Muestras sintéticas → archivo de oro `samples/quickstart/expected/result.json`; el comando y los hashes de salida están en `screenshots.json` (ejecución real del 2026-11-02).*
+*Muestras sintéticas → archivo de oro `samples/quickstart/expected/result.json`; el comando y los hashes de salida están en `screenshots.json` (mockup ilustrativo (salida real renderizada) del 2026-11-02).*
 
 ![Salida real de la ejecución del quickstart de dsh-einvoice](https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Datos medidos
 
