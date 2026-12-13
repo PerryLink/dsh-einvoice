@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-zh-light.webp" width="100%" alt="dsh-einvoice 横幅：左侧标题与价值句；右侧是本机流水——OFD 原件 invoice-a-copy.ofd（1 270 B）与 SHA-256、parsed 记录的八字段与整数分（金额 1000.00 / 税额 60.00 / 价税合计 1060.00、106000 分）、field_evidence 与 received → parsed → verified / quarantined 生命周期；数据取自 quickstart 合成样例">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-tool-card-2026-12-13.png" width="100%" alt="dsh-einvoice 真实工具结果卡片：DeepSeek Harness Web UI 中 invoice_parse 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>invoice_parse</code> 工具结果的真实渲染——输入是入库后的文档 id 与 <code>ocr: off</code>，输出是工具真实返回的发票号、销售方与价税合计解析摘要。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-einvoice
 
@@ -334,7 +333,9 @@ node scripts/acceptance.mjs                             # 重跑公开 / 合成�
 node samples/quickstart/run.mjs                         # 合成样例，应输出 6 次工具调用、1 个重复组
 ```
 
-TypeScript 源码在 `src/`（`src/core/` 八字段与金额、`src/adapters/` OFD/XML 适配、`src/registry/` 解析器注册表、`src/plugin/` 宿主面），构建产物在 `lib/`；fixture 在 `fixtures/`，随包样例在 `samples/quickstart/`。当前版本 `0.3.7`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败（见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)）。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：Pillow 画 1440×576 横幅四张 webp，手写 SVG 画 1100×660 结构图深浅双版），可重复执行。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-einvoice-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+
+TypeScript 源码在 `src/`（`src/core/` 八字段与金额、`src/adapters/` OFD/XML 适配、`src/registry/` 解析器注册表、`src/plugin/` 宿主面），构建产物在 `lib/`；fixture 在 `fixtures/`，随包样例在 `samples/quickstart/`。当前版本 `0.3.9`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败（见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)）。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：Pillow 画 1440×576 横幅四张 webp，手写 SVG 画 1100×660 结构图深浅双版），可重复执行。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `einvoice`, `invoice`, `ofd`, `perrylink`, `finance`
 

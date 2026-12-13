@@ -1,0 +1,60 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-einvoice",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm test"
+  ],
+  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview capture pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-einvoice-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:01:14.634Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-einvoice-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/toolview-einvoice-20261213/session.v4.jsonl",
+      "tool": "invoice_parse",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/spec-dsh-einvoice.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-c/scripts/capture-real-v2.mjs <token-url-file> toolview-einvoice-20261213 invoice_parse docs/assets/dsh-einvoice-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"invoice_parse\"]",
+        "card_state_ok": "[data-tool=\"invoice_parse\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"invoice_parse\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 5 real tool calls (ingest XML → parse → ingest OFD → parse → dedup); the capture expands the single [data-tool=\"invoice_parse\"] card for the first parse",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"invoice_parse\" and the input document id",
+        "input section shows the real arguments {\"doc_id\": \"...\", \"ocr\": \"off\"}",
+        "output section is the tool's real render() text: \"parsed 25512345000000000091 示例卖方（合成）有限公司 total=1060.00 CNY lines=1 unknown=0\"",
+        "the same fixture session contains the real ingest output (\"ingested … 990 bytes, sha256 0803878ae003…\"), the OFD copy ingest/output and the dedup result (\"dedup: 1 duplicate groups\")",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "19f90b91be14b9639ca752dace3c12a2a3a09f7094a7bef5209890d2c8df8b28",
+      "image_bytes": 111418,
+      "alt": "dsh-einvoice real tool-result card: the invoice_parse call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the invoice_parse tool result from a fixture session built with the plugin's real output — the quickstart invoice-a.xml ingest → parse pair (invoice number 25512345000000000091, seller 示例卖方（合成）有限公司, total 1060.00 CNY), with the OFD copy and dedup calls visible in the same turn. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-einvoice-tool-card-2026-12-13.png"
+}

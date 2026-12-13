@@ -38,6 +38,12 @@
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-einvoice-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `invoice_ingest` / `invoice_parse` / `invoice_dedup` output on the shipped `samples/quickstart` sample (parsed invoice 25512345000000000091, seller 示例卖方（合成）有限公司, total 1060.00 CNY; the OFD copy yields 1 duplicate group). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines (zh / en / es / pt / hi) synced to 0.3.9. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.3.8] - 2026-12-13
 
 ### Changed

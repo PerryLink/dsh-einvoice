@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-hero-en-light.webp" width="100%" alt="dsh-einvoice बैनर: बाईं ओर शीर्षक और मूल्य वाक्य; दाईं ओर स्थानीय प्रवाह — OFD मूल invoice-a-copy.ofd (1 270 B) और उसका SHA-256, parsed रिकॉर्ड के आठ फ़ील्ड पूर्णांक सेंट में (राशि 1000.00 / कर 60.00 / कुल 1060.00, 106000 सेंट), field_evidence और received → parsed → verified / quarantined जीवनचक्र; मान quickstart के सिंथेटिक नमूने से">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-einvoice/main/docs/assets/dsh-einvoice-tool-card-2026-12-13.png" width="100%" alt="dsh-einvoice का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में invoice_parse कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>invoice_parse</code> टूल-परिणाम का Web UI रेंडर — इनपुट में इनजेस्ट किए गए दस्तावेज़ का id और <code>ocr: off</code>, आउटपुट में टूल द्वारा वास्तविक रूप से पार्स किया गया इनवॉइस नंबर, विक्रेता और कर-सहित कुल। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-einvoice
 
@@ -334,7 +333,9 @@ node scripts/acceptance.mjs                             # सार्वजन�
 node samples/quickstart/run.mjs                         # सिंथेटिक सैंपल; 6 टूल कॉल और 1 डुप्लिकेट समूह अपेक्षित
 ```
 
-TypeScript स्रोत `src/` में हैं (`src/core/` आठ फ़ील्ड और राशि, `src/adapters/` OFD/XML पार्सिंग, `src/registry/` पार्सर रजिस्ट्री, `src/plugin/` होस्ट फ़ेस); बिल्ड आउटपुट `lib/` में जाता है; fixtures `fixtures/` में और शामिल नमूना `samples/quickstart/` में है। वर्तमान वर्ज़न `0.3.1` (`package.json` से मेल खाता है)। टेस्ट `node --test test/*.test.mjs` से चलते हैं; सार्वजनिक नमूनों के अभाव से होने वाले skip सामान्य हैं, विफलता नहीं (देखें [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md))। हेडर बैनर और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (Python: Pillow से 1440×576 के चार webp बैनर और संरचना आरेख के लिए हाथ से लिखा 1100×660 का SVG जोड़ा), और दोबारा चलाए जा सकते हैं।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-einvoice-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+
+TypeScript स्रोत `src/` में हैं (`src/core/` आठ फ़ील्ड और राशि, `src/adapters/` OFD/XML पार्सिंग, `src/registry/` पार्सर रजिस्ट्री, `src/plugin/` होस्ट फ़ेस); बिल्ड आउटपुट `lib/` में जाता है; fixtures `fixtures/` में और शामिल नमूना `samples/quickstart/` में है। वर्तमान वर्ज़न `0.3.9` (`package.json` से मेल खाता है)। टेस्ट `node --test test/*.test.mjs` से चलते हैं; सार्वजनिक नमूनों के अभाव से होने वाले skip सामान्य हैं, विफलता नहीं (देखें [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md))। हेडर बैनर और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (Python: Pillow से 1440×576 के चार webp बैनर और संरचना आरेख के लिए हाथ से लिखा 1100×660 का SVG जोड़ा), और दोबारा चलाए जा सकते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `einvoice`, `invoice`, `ofd`, `perrylink`, `finance`
 
