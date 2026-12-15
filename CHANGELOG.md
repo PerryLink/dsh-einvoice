@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.3.10] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups, asset refresh, and release metadata alignment; DSH 0.3.x compatibility documentation.
+
 ## [0.3.0] — 2026-11-13
 
 ### Breaking
@@ -35,8 +43,6 @@
 ### Tests
 
 - Added `test/security.test.mjs` for restore path traversal, non-signable restore and unparsed dedup, plus adapter/core regressions for parser drift and the price guard. `node --test test/*.test.mjs`: 37 tests, 31 pass and 6 public-sample skips when the optional `04-build/.tmp/oss-samples` fixtures are absent.
-
-## [Unreleased]
 
 ## [0.3.9] - 2026-12-13
 
