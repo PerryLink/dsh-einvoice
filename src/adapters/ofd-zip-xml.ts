@@ -109,7 +109,11 @@ const OLD_KNOWN = [
   'GraphCode', 'InvoiceSIA1', 'InvoiceSIA2', 'Signature', 'GoodsInfos', '@_Version',
 ] as const
 
-function parseOldInvoice(root: JsonObject): ParsedInvoice {
+function parseOldInvoice(
+  root: JsonObject,
+  documentKind: InvoiceDocumentKind = 'ofd-old',
+  evidencePrefix = 'Attachs/original_invoice.xml',
+): ParsedInvoice {
   const buyer = child(root, 'Buyer')
   const seller = child(root, 'Seller')
   const buyerName = textAt(buyer, 'BuyerName')
@@ -143,7 +147,7 @@ function parseOldInvoice(root: JsonObject): ParsedInvoice {
     if (!['SellerName', 'SellerTaxID'].includes(key)) unknown[`Seller.${key}`] = value
   }
   return {
-    document_kind: 'ofd-old',
+    document_kind: documentKind,
     invoice_no: textAt(root, 'InvoiceNo'),
     invoice_code: textAt(root, 'InvoiceCode') || undefined,
     issue_date: issueDate,
@@ -156,15 +160,15 @@ function parseOldInvoice(root: JsonObject): ParsedInvoice {
     lines,
     confidence: 1,
     field_evidence: {
-      invoice_no: 'Attachs/original_invoice.xml:InvoiceNo',
-      issue_date: 'Attachs/original_invoice.xml:IssueDate',
-      buyer_name: 'Attachs/original_invoice.xml:Buyer/BuyerName',
-      buyer_tax_id: 'Attachs/original_invoice.xml:Buyer/BuyerTaxID',
-      seller_name: 'Attachs/original_invoice.xml:Seller/SellerName',
-      seller_tax_id: 'Attachs/original_invoice.xml:Seller/SellerTaxID',
-      amount_cents: 'Attachs/original_invoice.xml:TaxExclusiveTotalAmount',
-      tax_cents: 'Attachs/original_invoice.xml:TaxTotalAmount',
-      total_cents: 'Attachs/original_invoice.xml:TaxInclusiveTotalAmount',
+      invoice_no: `${evidencePrefix}:InvoiceNo`,
+      issue_date: `${evidencePrefix}:IssueDate`,
+      buyer_name: `${evidencePrefix}:Buyer/BuyerName`,
+      buyer_tax_id: `${evidencePrefix}:Buyer/BuyerTaxID`,
+      seller_name: `${evidencePrefix}:Seller/SellerName`,
+      seller_tax_id: `${evidencePrefix}:Seller/SellerTaxID`,
+      amount_cents: `${evidencePrefix}:TaxExclusiveTotalAmount`,
+      tax_cents: `${evidencePrefix}:TaxTotalAmount`,
+      total_cents: `${evidencePrefix}:TaxInclusiveTotalAmount`,
     },
     unknown_fields: unknown,
     parser_version: PARSER_VERSION,
@@ -425,8 +429,14 @@ function parseStandaloneXml(input: ParserInput): ParsedInvoice {
   const text = input.buffer.toString('utf8')
   const root = parseXml(text)
   const invoiceRoot = asObject(root.eInvoice) ?? asObject(root.Invoice) ?? root
+  if (
+    invoiceRoot.Buyer &&
+    invoiceRoot.InvoiceIssueDate === undefined &&
+    (invoiceRoot.IssueDate !== undefined || invoiceRoot.TaxInclusiveTotalAmount !== undefined)
+  ) {
+    return parseOldInvoice(invoiceRoot, 'xml', 'xml')
+  }
   if (invoiceRoot.Buyer && invoiceRoot.InvoiceNo) return parseGenericInvoice(invoiceRoot)
-  if (invoiceRoot.Buyer && invoiceRoot.IssueDate && !invoiceRoot.InvoiceIssueDate) return parseOldInvoice(invoiceRoot)
   return parseGenericInvoice(invoiceRoot)
 }
 

@@ -60,6 +60,8 @@ test('redlink binds a negative red invoice and archive/check/restore round-trip'
     assert.match(pkg.pkg_id, /^pkg_[0-9a-f]{16}$/)
     assert.equal(pkg.check_state, 'ok')
     assert.ok(pkg.file_count >= 4)
+    const archived = await byName['invoice_query'].execute({ filter: { entity_id: 'ENT-A', lifecycle: 'archived' } }, exec)
+    assert.equal(archived.total, 2)
 
     const check = await byName['invoice_check'].execute({ pkg_id: pkg.pkg_id }, exec)
     assert.equal(check.signable, true)

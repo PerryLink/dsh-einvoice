@@ -55,6 +55,12 @@ test('ingest -> parse -> query end to end', async () => {
     assert.equal(pool.rows.length, 1)
     assert.equal(pool.rows[0].doc_id, first.doc_id)
     assert.equal(pool.rows[0].lifecycle, 'parsed')
+
+    const persisted = table.get(first.doc_id)
+    await table.put(first.doc_id, { ...persisted, lifecycle: 'verified' })
+    await parse.execute({ doc_id: first.doc_id }, exec)
+    const afterReparse = await query.execute({ filter: { entity_id: 'ENT-A' } }, exec)
+    assert.equal(afterReparse.rows[0].lifecycle, 'verified')
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

@@ -110,7 +110,7 @@ function parsedToRecord(record: InvoiceRecord, parsed: ParsedInvoice): InvoiceRe
     field_evidence: parsed.field_evidence,
     unknown_fields: parsed.unknown_fields,
     parser_version: parsed.parser_version,
-    lifecycle: 'parsed',
+    lifecycle: record.lifecycle === 'received' ? 'parsed' : record.lifecycle,
     updated_at: updatedAt,
     evidence_sha256: createHash('sha256').update(canonicalJson(parsed)).digest('hex'),
   }
@@ -145,7 +145,7 @@ interface ArchiveManifest {
 const PKG_ID_PATTERN = /^pkg_[0-9a-f]{16}$/
 
 function safeZipPath(name: string): boolean {
-  return !name.startsWith('/') && !name.split('/').includes('..') && !name.includes('\\0')
+  return !name.startsWith('/') && !name.split('/').includes('..') && !name.includes('\0') && !name.includes('\\') && !/^[A-Za-z]:/.test(name)
 }
 
 /** The manifest pkg_id is attacker-controlled until it passes this check. */
@@ -173,9 +173,21 @@ function archivePkgId(manifest: Omit<ArchiveManifest, 'pkg_id'> | ArchiveManifes
 
 function parseArchive(buffer: Buffer): { files: Record<string, Uint8Array>; manifest: ArchiveManifest } {
   let files: Record<string, Uint8Array>
+  let count = 0
+  let total = 0
   try {
-    files = unzipSync(buffer)
-  } catch {
+    files = unzipSync(buffer, {
+      filter(file) {
+        count += 1
+        total += file.originalSize
+        if (count > 1000 || file.originalSize > 100 * 1024 * 1024 || total > 100 * 1024 * 1024) {
+          throw new InvoiceError('E_INV_ARCHIVE_INVALID', 'archive exceeds safe entry/size limits')
+        }
+        return true
+      },
+    })
+  } catch (error) {
+    if (error instanceof InvoiceError) throw error
     throw new InvoiceError('E_INV_ARCHIVE_INVALID', 'archive is not a readable ZIP')
   }
   const raw = files['manifest.json']
@@ -864,6 +876,11 @@ export function createTools(deps: ToolDeps) {
       await writeFile(zipPath, zipBuffer)
       await writeFile(path.join(archiveDir, `${pkgId}.manifest.json`), manifestText)
       const check = verifyArchive(zipBuffer)
+      if (check.signable) {
+        for (const record of selected) {
+          if (record.lifecycle !== 'archived') await deps.table.put(record.doc_id, { ...record, lifecycle: 'archived' })
+        }
+      }
       return {
         pkg_id: pkgId,
         manifest_sha256: sha256Buffer(Buffer.from(manifestText)),

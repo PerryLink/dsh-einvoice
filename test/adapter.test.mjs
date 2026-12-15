@@ -62,6 +62,16 @@ test('parses an old OFD invoice XML attachment', () => {
   assert.equal(parsed.unknown_fields.InvoiceCode, undefined)
 })
 
+test('parses a standalone old-format eInvoice XML', () => {
+  const parsed = ofdZipXmlParser.parse({ buffer: Buffer.from(oldXml), fileName: 'old.xml' })
+  assert.equal(parsed.document_kind, 'xml')
+  assert.equal(parsed.invoice_no, '99999951')
+  assert.equal(parsed.issue_date, '2020-10-10')
+  assert.equal(parsed.buyer.tax_id, '91330106MA2B4C5D6X')
+  assert.equal(parsed.total_cents, 31800)
+  assert.equal(parsed.lines.length, 1)
+})
+
 test('parses a 数电票 CustomTag/ObjectRef OFD', () => {
   const values = [
     ['1', '25512345000000000091'], ['2', '2026年08月01日'],
