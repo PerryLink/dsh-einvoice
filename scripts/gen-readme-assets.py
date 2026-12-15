@@ -27,6 +27,7 @@ Run:  python scripts/gen-readme-assets.py
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 
@@ -34,6 +35,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 # Rendered at 2x and downsampled: crisp rounded corners and soft shadows.
 SS = 2
@@ -255,7 +258,7 @@ HERO = {
         lines=["一张本地 OFD / XML → 八字段台账",
                "查重、回执、红蓝勾稽、归档校验都在本机"],
         sub="整数分勾稽 · 同字节幂等 · 票号主体唯一 · 不联网",
-        meta="R0 只读 / R1 本地写 · ofd-zip-xml@1 · v0.3.1",
+        meta=f"R0 只读 / R1 本地写 · ofd-zip-xml@1 · v{PACKAGE_VERSION}",
         foot="社区插件 · 与 DeepSeek 无关 · 仅公开 / 合成数据验证",
         file="invoice-a-copy.ofd",
         file_sub="1 270 B · 数电票 OFD · 合成样例",
@@ -277,7 +280,7 @@ HERO = {
         lines=["One local invoice → eight fields",
                "Search, dedupe, archive — all local"],
         sub="integer cents · byte-idempotent · offline",
-        meta="R0 read / R1 local write · ofd-zip-xml@1 · v0.3.1",
+        meta=f"R0 read / R1 local write · ofd-zip-xml@1 · v{PACKAGE_VERSION}",
         foot="Community plugin · not affiliated with DeepSeek",
         file="invoice-a-copy.ofd",
         file_sub="1 270 B · digital OFD · synthetic",
@@ -440,7 +443,7 @@ def draw_hero(lang: str, skin: str) -> Image.Image:
 SVG_TEXT = {
     "title": "dsh-einvoice",
     "subtitle": "本地 OFD/XML → 八字段归一 → R0 只读 / R1 本地写 · 原件不改",
-    "pill": "ofd-zip-xml@1 · v0.3.1 · 不联网",
+    "pill": f"ofd-zip-xml@1 · v{PACKAGE_VERSION} · 不联网",
     "left_head": "输入 · 双通道",
     "left_note": "本地文件",
     "a_label": "A · OFD 容器",
