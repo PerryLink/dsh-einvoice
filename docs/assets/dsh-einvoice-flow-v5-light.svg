@@ -6,7 +6,7 @@
 <text x="40.0" y="58.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="30.00" font-weight="700" text-anchor="start">dsh-einvoice</text>
 <text x="40.0" y="84.0" fill="#535a6d" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="15.00" font-weight="400" text-anchor="start">本地 OFD/XML → 八字段归一 → R0 只读 / R1 本地写 · 原件不改</text>
 <rect x="790" y="36" width="270" height="34" rx="17" fill="#ece7f9"/>
-<text x="925.0" y="58.0" fill="#4B67B4" font-family="Consolas, 'Courier New', monospace" font-size="14.00" font-weight="400" text-anchor="middle">ofd-zip-xml@1 · v0.3.9 · 不联网</text>
+<text x="925.0" y="58.0" fill="#4B67B4" font-family="Consolas, 'Courier New', monospace" font-size="14.00" font-weight="400" text-anchor="middle">ofd-zip-xml@1 · v0.3.11 · 不联网</text>
 <line x1="40" y1="96" x2="1060" y2="96" stroke="#e3ddf0" stroke-width="1.2"/>
 <g filter="url(#soft)"><rect x="40.0" y="104.0" width="324.0" height="464.0" rx="20" fill="#ffffff" stroke="#e3ddf0" stroke-width="1.4" /></g>
 <text x="60.0" y="132.0" fill="#171820" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif" font-size="16.50" font-weight="700" text-anchor="start">输入 · 双通道</text>
