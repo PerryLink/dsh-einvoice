@@ -258,7 +258,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 ## 安全边界
 
-- **不联网、不调模型。** 源码中没有 `fetch` / HTTP / DNS / WebSocket 调用；`package.json` 的演示元数据也声明 `network: false`。输入和输出都留在本地。
+- **不联网、不调模型、无遥测。** 源码中没有 `fetch` / HTTP / DNS / WebSocket 调用；`package.json` 的演示元数据也声明 `network: false`。输入和输出都留在本地，不发送使用数据、崩溃报告或遥测。
 - **原文件不被修改。** 写操作只落在 `$DSH_EINVOICE_HOME`（缺省 `$DSH_HOME/storages/dsh-einvoice`）下的 `originals/`、`archives/`、`restore/` 与本地存储域；原件以 `0600` 写入。
 - **输入路径白名单。** 路径先 `realpath` 解析，必须落在 `DSH_EINVOICE_INPUT_ROOTS` 内；符号链接逃逸、空文件、非普通文件与超过 50 MB 的文件都会被拒绝。
 - **OFD 解压有界。** 最多 1000 个条目、解压后最多 100 MB；XML 实体处理被禁用，避免解压炸弹与实体展开。

@@ -258,7 +258,7 @@ Check `node --version` for `>=24.9.0 <25` and `dsh --version` for `>=0.2.1-rc.3 
 
 ## Security boundaries
 
-- **No network, no model call.** The source contains no `fetch` / HTTP / DNS / WebSocket calls; the demo metadata in `package.json` also declares `network: false`. Input and output stay local.
+- **No network, no model call, no telemetry.** The source contains no `fetch` / HTTP / DNS / WebSocket calls; the demo metadata in `package.json` also declares `network: false`. Input and output stay local; no usage data, crash report, or telemetry is sent.
 - **Original files are never modified.** Writes land only under `$DSH_EINVOICE_HOME` (default `$DSH_HOME/storages/dsh-einvoice`) in `originals/`, `archives/`, `restore/` and the local storage domain; originals are written with mode `0600`.
 - **Input path allowlist.** Paths are resolved with `realpath` and must stay under `DSH_EINVOICE_INPUT_ROOTS`; symlink escapes, empty files, non-regular files and files over 50 MB are rejected.
 - **Bounded OFD unzip.** At most 1000 entries and 100 MB uncompressed; XML entity processing is disabled, blocking zip bombs and entity expansion.

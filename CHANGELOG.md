@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Docs: added explicit no-telemetry wording to the five-language security boundaries and a `docs/USE-CASE.md` walkthrough of the synthetic duplicate-invoice sample (real run output and verification). No code/API change.
+
 ## [0.3.12] - 2026-12-18
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (engines.dsh/peers only append >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

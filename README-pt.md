@@ -258,7 +258,7 @@ Confira `node --version` para `>=24.9.0 <25` e `dsh --version` para `>=0.2.1-rc.
 
 ## Limites de segurança
 
-- **Sem rede, sem chamada a modelo.** O código não contém chamadas `fetch` / HTTP / DNS / WebSocket; os metadados de demonstração do `package.json` também declaram `network: false`. Entrada e saída permanecem locais.
+- **Sem rede, sem chamada a modelo, sem telemetria.** O código não contém chamadas `fetch` / HTTP / DNS / WebSocket; os metadados de demonstração do `package.json` também declaram `network: false`. Entrada e saída permanecem locais; nenhum dado de uso, relatório de falha ou telemetria é enviado.
 - **Os arquivos originais nunca são modificados.** As escritas caem apenas sob `$DSH_EINVOICE_HOME` (padrão `$DSH_HOME/storages/dsh-einvoice`) em `originals/`, `archives/`, `restore/` e no domínio de armazenamento local; os originais são gravados com modo `0600`.
 - **Lista branca de caminhos de entrada.** Os caminhos são resolvidos com `realpath` e precisam ficar sob `DSH_EINVOICE_INPUT_ROOTS`; escapes por link simbólico, arquivos vazios, não regulares e maiores que 50 MB são rejeitados.
 - **Descompactação OFD limitada.** No máximo 1000 entradas e 100 MB descompactados; o processamento de entidades XML está desativado, bloqueando bombas ZIP e expansão de entidades.
