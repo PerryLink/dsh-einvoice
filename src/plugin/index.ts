@@ -8,6 +8,9 @@ import { openInvoiceTable } from './storage.js'
 export const name = 'dsh-einvoice'
 export const inject = ['tools', 'storageDomain']
 
+export { parseAmountToFenBigInt, parseCnEinvoiceXmlV2 } from '../v2-cn-xml-parse.js'
+export type { EinvoiceXmlFields } from '../v2-cn-xml-parse.js'
+
 export async function apply(ctx: Context): Promise<void> {
   const baseDir =
     process.env.DSH_EINVOICE_HOME ??
@@ -18,6 +21,6 @@ export async function apply(ctx: Context): Promise<void> {
     .filter(Boolean)
   const table = await openInvoiceTable(ctx)
   for (const tool of createTools({ table, baseDir, inputRoots: roots })) {
-    ctx.tools.register(tool)
+    ctx.effect(() => ctx.tools.register(tool))
   }
 }
