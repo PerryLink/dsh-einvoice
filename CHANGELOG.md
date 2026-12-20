@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 - Docs: added explicit no-telemetry wording to the five-language security boundaries and a `docs/USE-CASE.md` walkthrough of the synthetic duplicate-invoice sample (real run output and verification). No code/API change.
 
 ## [0.3.12] - 2026-12-18
