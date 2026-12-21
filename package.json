@@ -1,11 +1,11 @@
 {
   "name": "dsh-einvoice",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "File-level Chinese e-invoice (OFD/XML) ingest, parse, dedup and local archive.",
   "type": "module",
   "main": "./lib/plugin/index.js",
   "types": "./lib/plugin/index.d.ts",
-  "icon": "./icon.svg",
+  "icon": "icon.svg",
   "exports": {
     ".": {
       "types": "./lib/plugin/index.d.ts",
@@ -127,7 +127,6 @@
   "bugs": {
     "url": "https://github.com/PerryLink/dsh-einvoice/issues"
   },
-  "icon": "icon.svg",
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-storage-domain": {
       "optional": true
