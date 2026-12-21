@@ -86,6 +86,15 @@ dsh plugin --profile <profile> add dsh-einvoice
 
 **卸载**：`dsh plugin --profile <profile> remove dsh-einvoice`（或从 profile patch 删掉该行）。
 
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | 文件级电子发票工具面（`invoice_ingest`、`invoice_parse`、`invoice_query`、`invoice_dedup`、`invoice_review_queue`、`invoice_record_receipt`、`invoice_redlink`、`invoice_archive`、`invoice_check`、`invoice_restore`、`invoice_tax_id_check`、`invoice_code_check`） |
+| **权限与隔离** | 仅读取输入白名单目录内的 `.ofd`/`.xml`（单文件 ≤ 50 MB，原件不动），并将票据池与原件副本（`0600`）写入 `$DSH_HOME/storages/dsh-einvoice` |
+| **外联与网络** | 零外联（源码无 `fetch`/HTTP/DNS/WebSocket）；不连税局、不作税局验真或抵扣勾选 |
+| **模型与上下文开销** | 0 模型调用、无 OCR；金额按整数分确定性勾稽，重复入库按 SHA-256 字节幂等 |
+
 <details>
 <summary>从 DSH Desktop 市场安装</summary>
 

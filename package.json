@@ -5,6 +5,7 @@
   "type": "module",
   "main": "./lib/plugin/index.js",
   "types": "./lib/plugin/index.d.ts",
+  "icon": "./icon.svg",
   "exports": {
     ".": {
       "types": "./lib/plugin/index.d.ts",
@@ -57,7 +58,11 @@
     "capabilities": [
       "tools:register"
     ],
-    "labels": []
+    "labels": [
+      "einvoice",
+      "ofd",
+      "finance"
+    ]
   },
   "engines": {
     "dsh": ">=0.3.0-rc.4 <0.4.0-0",
