@@ -25,6 +25,7 @@
     "README-pt.md",
     "README-hi.md",
     "docs/assets",
+    "docs/*.md",
     "SECURITY.md",
     "PRIVACY.md",
     "CODE_OF_CONDUCT.md",
