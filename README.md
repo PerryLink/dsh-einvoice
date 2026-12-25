@@ -6,6 +6,8 @@
 
 面向 DeepSeek Harness（DSH）的离线电子发票（`.ofd` / `.xml`）归档入库、结构化解析、查重复核、红蓝票关联与确定性打包插件，支持 GB 32100-2015 税号与 EN 16931 代码本地校验。
 
+> **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（插件本身零外联、不访问外部税务接口）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（工具返回值仍会进入宿主 LLM 上下文，非 `E2E-Airgapped` 自证，取决于宿主机模型端点）。
+
 ![dsh-einvoice 工具卡片](docs/assets/dsh-einvoice-tool-card-2026-12-13.png)
 
 ## 简介
