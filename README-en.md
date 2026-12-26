@@ -17,8 +17,15 @@ Offline electronic invoice (`.ofd` / `.xml`) ingestion, structured parsing, dedu
 1. Install the plugin in your DSH workspace:
 
 ```bash
-pnpm add dsh-einvoice
+dsh plugin --profile <name> add dsh-einvoice
 ```
+
+### Try this first after install
+
+> 我把同一张电子发票分别报给了两家主体（invoice-a.xml 和 invoice-a-copy.ofd），帮我入库解析后查重，告诉我发票号和价税合计。
+
+*(Bundled sample: `samples/quickstart/input/invoice-a.xml`)*
+
 
 2. Run the bundled quickstart sample:
 
@@ -26,7 +33,9 @@ pnpm add dsh-einvoice
 node samples/quickstart/run.mjs
 ```
 
-3. Call `invoice_ingest` to store `.ofd` / `.xml` originals, `invoice_parse` to extract fields and evidence, and `invoice_dedup`, `invoice_review_queue`, or `invoice_archive` as needed.
+3. Try a read-only first prompt in chat (for example: *"Use `invoice_ingest` and `invoice_parse` on the bundled `./samples/` invoices, then run `invoice_dedup`"*), or invoke `invoice_review_queue` and `invoice_archive` as needed.
+
+> **Path & verification note**: All input paths are confined to `DSH_EINVOICE_INPUT_ROOTS`. This plugin parses invoices strictly offline and never contacts tax-authority portals (`tax_verified=false`).
 
 ![dsh-einvoice quickstart example](docs/assets/quickstart.png)
 

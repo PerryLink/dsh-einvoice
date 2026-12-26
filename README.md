@@ -19,8 +19,15 @@
 1. 在 DSH 工作区安装插件：
 
 ```bash
-pnpm add dsh-einvoice
+dsh plugin --profile <name> add dsh-einvoice
 ```
+
+### 装完后第一句试试
+
+> 我把同一张电子发票分别报给了两家主体（invoice-a.xml 和 invoice-a-copy.ofd），帮我入库解析后查重，告诉我发票号和价税合计。
+
+*(自带样例路径：`samples/quickstart/input/invoice-a.xml`，零准备直接可测)*
+
 
 2. 运行内置快速开始样例：
 
@@ -28,7 +35,9 @@ pnpm add dsh-einvoice
 node samples/quickstart/run.mjs
 ```
 
-3. 依次调用 `invoice_ingest` 入库 `.ofd` / `.xml` 原件、`invoice_parse` 解析结构化字段与证据路径，并按需执行 `invoice_dedup`、`invoice_review_queue` 或 `invoice_archive`。
+3. 在会话中发一条只读验活指令（例如：“用 `invoice_ingest` 和 `invoice_parse` 解析 `./samples/` 下的发票样例，并运行一次 `invoice_dedup` 查重”），再按需执行 `invoice_review_queue` 或 `invoice_archive`。
+
+> **路径与查验边界提示**：所有输入路径均受 `DSH_EINVOICE_INPUT_ROOTS` 白名单保护；本插件为纯本地离线解析，不连接税务局官网查验真伪（`tax_verified=false`）。
 
 ![dsh-einvoice 快速上手示例](docs/assets/quickstart.png)
 

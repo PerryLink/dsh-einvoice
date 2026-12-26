@@ -53,7 +53,7 @@
 
 - **症状**：`dsh plugin add dsh-einvoice` 报版本不满足。
 - **原因**：Node 或 DSH 版本低于包要求（`node >=24.9.0 <25`，`dsh >=0.2.1-rc.3 <0.5.0-0 || >=0.2.3-0 <0.3.0-0`）。
-- **动作**：`node --version`、`dsh --version` 各看一次；升级后重试，并用 `--dump-config | grep dsh-einvoice` 确认已启用。
+- **动作**：`node --version`、`dsh --version` 各看一次；升级后重试，并用 `--dump-config | grep dsh-einvoice`（Windows PowerShell：`--dump-config | Select-String dsh-einvoice`）确认已启用。
 
 ## 结果看起来不对
 

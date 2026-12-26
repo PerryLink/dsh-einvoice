@@ -73,7 +73,7 @@ test('rejects paths outside configured roots and unknown docs', async () => {
     const ingest = tools.find((tool) => tool.name === 'invoice_ingest')
     const parse = tools.find((tool) => tool.name === 'invoice_parse')
     const exec = { callId: 'call-2' }
-    await assert.rejects(() => ingest.execute({ source: { kind: 'file', path: '/etc/hosts' } }, exec), /E_INV_PATH_NOT_ALLOWED/)
+    await assert.rejects(() => ingest.execute({ source: { kind: 'file', path: process.platform === 'win32' ? 'C:\\Windows\\System32\\drivers\\etc\\hosts' : '/etc/hosts' } }, exec), /E_INV_PATH_NOT_ALLOWED/)
     await assert.rejects(() => parse.execute({ doc_id: 'missing' }, exec), /E_INV_DOC_NOT_FOUND/)
   } finally {
     await rm(dir, { recursive: true, force: true })
