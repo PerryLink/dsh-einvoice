@@ -19,8 +19,17 @@ export async function apply(ctx: Context): Promise<void> {
     .split(path.delimiter)
     .map((entry) => entry.trim())
     .filter(Boolean)
+  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
   const table = await openInvoiceTable(ctx)
-  for (const tool of createTools({ table, baseDir, inputRoots: roots })) {
-    ctx.effect(() => ctx.tools.register(tool))
+  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  const registerTools = () => {
+    const disposers = createTools({ table, baseDir, inputRoots: roots }).map((tool) => ctx.tools.register(tool))
+    return () => {
+      for (let i = disposers.length - 1; i >= 0; i -= 1) {
+        if (typeof disposers[i] === 'function') disposers[i]()
+      }
+    }
   }
+  if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-einvoice: tools')
+  else registerTools()
 }
