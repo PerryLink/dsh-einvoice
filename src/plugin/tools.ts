@@ -423,6 +423,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(`invoice pool: ${value.total} matched, ${value.rows.length} on this page`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const pageSize = Math.max(1, Math.min(200, Math.floor(args.page ?? 50)))
       const offset = Math.max(0, Number.parseInt(args.cursor ?? '0', 10) || 0)
@@ -631,7 +632,7 @@ export function createTools(deps: ToolDeps) {
 
   const receipt = defineTool({
     name: 'invoice_record_receipt',
-    description: 'Record a local verification receipt for one parsed invoice: hash the receipt file, append an immutable receipt record, and move the invoice to verified/quarantined. Local R1 write; no tax-bureau write.',
+    description: 'Record a local verification receipt for one parsed invoice: hash the receipt file, append an immutable receipt record, and move the invoice to verified/quarantined. Local R1 write; no…',
     parameters: {
       invoice_id: { type: 'string', required: true },
       receipt_file: { type: 'string', required: true, description: 'Local receipt file under an allowed input root' },
@@ -913,6 +914,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(`check ${value.pkg_id}: ${value.signable ? 'ok' : 'failed'} (${value.file_count} files)`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const zipPath = await resolveArchiveFile(args)
       const buffer = await readFile(zipPath)
@@ -1006,6 +1008,7 @@ export function createTools(deps: ToolDeps) {
     description: 'Validate a Chinese Unified Social Credit Code (18 characters, GB 32100-2015 mod-31 check character). Read-only; does not touch the archive.',
     parameters: { tax_id: { type: 'string', required: true } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { tax_id: { type: 'string', required: true }, valid: { type: 'boolean', required: true }, kind: { type: 'string', required: true }, check_character: { type: 'string' }, reason: { type: 'string' } } }, render: (_a, v) => text(`${v.tax_id} ${v.valid ? 'ok' : 'invalid'}`) },
+    isConcurrencySafe: () => true,
     async execute(args) { const r = taxIdCheck(args.tax_id); return { ...r, check_character: r.check_character ?? undefined } },
   })
 
@@ -1014,6 +1017,7 @@ export function createTools(deps: ToolDeps) {
     description: 'Check EN 16931 code-list values: currency (ISO 4217), country (ISO 3166-1 alpha-2) and VAT category (BR-CL-17). Well-formed but unlisted values are reported as unknown, never as invalid. Read-only.',
     parameters: { currency: { type: 'string' }, country_code: { type: 'string' }, vat_category: { type: 'string' } },
     output: { schema: { type: 'object', additionalProperties: false, properties: { checked: { type: 'number', required: true }, issues: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { field: { type: 'string', required: true }, code: { type: 'string', required: true }, detail: { type: 'string', required: true } } } } } }, render: (_a, v) => text(`code check ${v.checked} values, ${v.issues.length} issues`) },
+    isConcurrencySafe: () => true,
     async execute(args) { return checkInvoiceCodes(args) },
   })
 

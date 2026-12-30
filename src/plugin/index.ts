@@ -19,9 +19,10 @@ export async function apply(ctx: Context): Promise<void> {
     .split(path.delimiter)
     .map((entry) => entry.trim())
     .filter(Boolean)
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const table = await openInvoiceTable(ctx)
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
   const registerTools = () => {
     const disposers = createTools({ table, baseDir, inputRoots: roots }).map((tool) => ctx.tools.register(tool))
     return () => {
